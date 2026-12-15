@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08091d">
+
+<title>Bizning kichik olamimiz ✨</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  color: white;
+  font-family: 'Manrope', sans-serif;
+  background:
+    radial-gradient(ellipse at 20% 20%, #302052 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 70%, #192c55 0%, transparent 45%),
+    linear-gradient(135deg, #070817, #10132d 55%, #090b1c);
+  overflow-x: hidden;
+}
+
+/* YULDUZLAR */
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: .2;
+    transform: scale(.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+.shooting-star {
+  position: fixed;
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, white, transparent);
+  transform: rotate(-35deg);
+  animation: shooting 5s linear infinite;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes shooting {
+  0% {
+    transform: translate(0,0) rotate(-35deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  30% {
+    transform: translate(-350px,220px) rotate(-35deg);
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* SARLAVHALAR */
+
+h1, h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+}
+
+/* BOSHLANISH SAHIFASI */
+
+.intro {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  position: relative;
+  z-index: 2;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.intro.hide {
+  opacity: 0;
+  transform: scale(1.15);
+  pointer-events: none;
+}
+
+.intro-content {
+  max-width: 700px;
+  animation: appear 1.5s ease;
+}
+
+.orbit {
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+  margin: 0 auto 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: rotate 12s linear infinite;
+}
+
+.orbit::before {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50%;
+}
+
+.heart {
+  font-size: 48px;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+.intro h1 {
+  font-size: clamp(45px, 8vw, 80px);
+  margin-bottom: 18px;
+  letter-spacing: 2px;
+}
+
+.intro p {
+  color: #d4cce8;
+  font-size: 16px;
+  line-height: 2;
+  margin-bottom: 35px;
+}
+
+.main-btn {
+  display: inline-block;
+  padding: 16px 30px;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 35px;
+  color: white;
+  background: linear-gradient(120deg, #7958a7, #bd7c9d);
+  cursor: pointer;
+  transition: .3s;
+  letter-spacing: 1px;
+  font-size: 13px;
+}
+
+.main-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px rgba(174,117,190,.35);
+}
+
+/* MUSIQA */
+
+.music-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  padding: 11px 17px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 30px;
+  background: rgba(255,255,255,.1);
+  color: white;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+}
+
+/* ASOSIY SAHIFA */
+
+main {
+  position: relative;
+  z-index: 1;
+  display: none;
+  padding: 100px 20px;
+  animation: appear 1.5s ease;
+}
+
+.proposal {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 65px 60px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 25px;
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 70px rgba(0,0,0,.2);
+  text-align: center;
+}
+
+.subtitle {
+  color: #c5a2df;
+  font-size: 13px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+}
+
+.proposal h2 {
+  font-size: clamp(40px, 6vw, 58px);
+  margin-bottom: 35px;
+  line-height: 1.2;
+}
+
+.proposal p {
+  color: #e2deed;
+  font-size: 18px;
+  line-height: 2.1;
+  margin-bottom: 25px;
+  font-weight: 300;
+}
+
+.quote {
+  color: #e8c4dc;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-style: italic;
+  margin: 38px 0;
+  line-height: 1.5;
+}
+
+.divider {
+  width: 90px;
+  height: 1px;
+  background: #bd91c5;
+  margin: 45px auto;
+}
+
+.final-question {
+  color: #f2d9ed !important;
+  font-size: 21px !important;
+  font-weight: 400 !important;
+  margin-top: 30px;
+}
+
+/* EMAIL YAKUNI */
+
+.email-section {
+  max-width: 850px;
+  margin: 35px auto 0;
+  padding: 45px 30px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 22px;
+  background: rgba(255,255,255,.045);
+  backdrop-filter: blur(12px);
+}
+
+.email-section p {
+  color: #ded9eb;
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+.email-address {
+  display: inline-block;
+  color: #edc1df;
+  font-size: clamp(19px, 4vw, 25px);
+  text-decoration: none;
+  letter-spacing: .5px;
+  border-bottom: 1px solid rgba(237,193,223,.5);
+  padding-bottom: 5px;
+  transition: .3s;
+}
+
+.email-address:hover {
+  color: white;
+  border-color: white;
+}
+
+.email-heart {
+  display: block;
+  margin-top: 22px;
+  font-size: 27px;
+  color: #e8b8d9;
+  animation: pulse 2s infinite;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 20px 50px;
+  color: #aaa2bd;
+  font-size: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TELEFONLAR UCHUN */
+
+@media(max-width:600px) {
+  main {
+    padding: 65px 15px;
+  }
+
+  .proposal {
+    padding: 38px 23px;
+  }
+
+  .proposal p {
+    font-size: 16px;
+    line-height: 2;
+  }
+
+  .proposal h2 {
+    font-size: 40px;
+  }
+
+  .quote {
+    font-size: 26px;
+  }
+
+  .final-question {
+    font-size: 18px !important;
+  }
+
+  .email-section {
+    padding: 35px 20px;
+  }
+
+  .email-section p {
+    font-size: 15px;
+  }
+
+  .music-btn {
+    top: 12px;
+    right: 12px;
+    font-size: 11px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="shooting-star" style="top:15%;right:5%;"></div>
+<div class="shooting-star" style="top:55%;right:15%;animation-delay:2s;"></div>
+
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn" type="button" hidden>
+  ♫ Musiqani o'chirish
+</button>
+
+<!-- BOSHLANISH -->
+
+<section class="intro" id="intro">
+
+  <div class="intro-content">
+
+    <div class="orbit">
+      <div class="heart">♡</div>
+    </div>
+
+    <h1>Bizning kichik olamimiz</h1>
+
+    <p>
+      Har bir insonning o'z olami bor.<br>
+      Ba'zan esa kimdir hayotingga kirib keladi-yu,<br>
+      butun olamingga boshqacha ma'no beradi.
+    </p>
+
+    <button class="main-btn" id="startBtn" type="button">
+      OLAMGA SAYOHATNI BOSHLASH ✨
+    </button>
+
+  </div>
+
+</section>
+
+<!-- TAKLIF MATNI -->
+
+<main id="mainContent">
+
+  <section class="proposal">
+
+    <div class="subtitle">BIR KICHIK TAKLIF</div>
+
+    <h2>Senga aytmoqchi bo'lgan gaplarim bor...</h2>
+
+    <p>
+      Bilasanmi, ba'zan hayotimizda shunday insonlar
+      uchraydiki, ular bilan tanishganimizdan keyin
+      oddiy kunlarimiz ham o'zgacha ma'no kasb etadi.
+      Ularning borligi, birgina tabassumi yoki oddiy
+      suhbatining o'zi ham xotiramizda alohida iz qoldiradi.
+    </p>
+
+    <p>
+      Men ham seni ilk bor ko'rganimdan beri
+      bu tanishuv haqida ko'p o'yladim.
+      Balki bu oddiy tasodifdir, balki hayotning
+      bizga tayyorlagan kichik bir sovg'asidir.
+      Lekin bir narsani aniq bilaman: seni yanada
+      yaxshiroq tanishni istayman.
+    </p>
+
+    <p>
+      Men bu taklif orqali hammasini birdaniga
+      hal qilishni yoki kelajak haqida shoshilinch
+      qaror qabul qilishni xohlamayman.
+      Aksincha, avvalo bir-birimiz bilan ko'proq
+      suhbatlashib, fikrlarimizni, qiziqishlarimizni,
+      orzularimizni va hayotga bo'lgan qarashlarimizni
+      bilib borishni istayman.
+    </p>
+
+    <p>
+      Menimcha, har qanday chiroyli munosabatning
+      asosi — samimiylik, ishonch, hurmat va
+      bir-birini tushunishga bo'lgan intilishdir.
+      Shuning uchun ham bu yo'lni shoshilmasdan,
+      tabiiy ravishda boshlash tarafdoriman.
+    </p>
+
+    <p>
+      Agar vaqt o'tishi bilan ikkimiz ham bir-birimizga
+      mos ekanimizni his qilsak, munosabatlarimizni
+      yanada jiddiy bosqichga olib chiqishimiz mumkin.
+      Balki kelajakda birgalikda katta orzular qurish,
+      bir-birimizni qo'llab-quvvatlash va hatto
+      oila qurish haqida ham o'ylarmiz.
+    </p>
+
+    <p>
+      Albatta, bularning barchasi ikki tomonning
+      xohishi, roziligi va samimiy qarori bilan
+      bo'lishini istayman. Men uchun sening
+      fikring, his-tuyg'ularing va qaroring juda muhim.
+    </p>
+
+    <div class="quote">
+      "Ba'zan butun bir olamni kashf qilish uchun
+      faqat birinchi qadamni tashlash kifoya."
+    </div>
+
+    <div class="divider"></div>
+
+    <p>
+      Shunday ekan, hayotimizning yangi sahifasini
+      birgalikda boshlashga, bir-birimizni yaxshiroq
+      tanib, balki chiroyli bir hikoyaga aylanishi
+      mumkin bo'lgan yo'lga birga qadam tashlashga
+      qanday qaraysan?
+    </p>
+
+    <p class="final-question">
+      Men bu savolga sening samimiy javobingni
+      kutaman. ♡
+    </p>
+
+  </section>
+
+  <!-- EMAIL MANZILI -->
+
+  <section class="email-section">
+
+    <p>
+      Javobingni ushbu elektron pochta manzilida
+      kutaman:
+    </p>
+
+    <a
+      class="email-address"
+      href="mailto:b.sharifxon@gmail.com">
+      b.sharifxon@gmail.com
+    </a>
+
+    <span class="email-heart">♡</span>
+
+  </section>
+
+</main>
+
+<footer>
+  Made with sincerity ✨
+  <br><br>
+  Bizning kichik olamimiz
+</footer>
+
+<script>
+
+// YULDUZLARNI YARATISH
+
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 150; i++) {
+
+  const star = document.createElement("div");
+
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 4 + "s";
+  star.style.animationDuration = (2 + Math.random() * 4) + "s";
+
+  starsContainer.appendChild(star);
+
+}
+
+
+// UNIVERSE OCHILISHI VA MUSIQA
+
+const startBtn = document.getElementById("startBtn");
+const intro = document.getElementById("intro");
+const mainContent = document.getElementById("mainContent");
+const music = document.getElementById("backgroundMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+startBtn.addEventListener("click", async () => {
+
+  // Tugma bosilishi bilan musiqa boshlanadi
+  try {
+
+    await music.play();
+    musicBtn.textContent = "♫ Musiqani o'chirish";
+
+  } catch (error) {
+
+    musicBtn.textContent = "♫ Musiqani yoqish";
+
+  }
+
+  musicBtn.hidden = false;
+
+  // Kirish sahifasini animatsiya bilan yopish
+  intro.classList.add("hide");
+
+  setTimeout(() => {
+
+    intro.style.display = "none";
+    mainContent.style.display = "block";
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }, 900);
+
+});
+
+
+// MUSIQANI BOSHQARISH
+
+musicBtn.addEventListener("click", async () => {
+
+  if (music.paused) {
+
+    try {
+
+      await music.play();
+      musicBtn.textContent = "♫ Musiqani o'chirish";
+
+    } catch (error) {
+
+      musicBtn.textContent = "♫ Musiqa ishlamadi";
+
+    }
+
+  } else {
+
+    music.pause();
+    musicBtn.textContent = "♫ Musiqani yoqish";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
